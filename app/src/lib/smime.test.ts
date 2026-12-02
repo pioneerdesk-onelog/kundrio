@@ -78,6 +78,21 @@ describe("S/MIME", () => {
     expect(msg.split("\r\n").every((l) => l.length <= 998)).toBe(true);
   });
 
+  // Regression 02.12.2026: Text mit Zeilenumbrüchen und Signaturtrenner „-- “ (Pflichtangaben-Fuß) – Signatur brach,
+  // weil nodemailer \n stehen ließ und erst der Versand CRLF daraus machte.
+  for (const [name, text] of [["Umlaute und Fuß", "Grüße – Ihr Angebot.\n\n-- \nMusterkunde GmbH · Musterstraße 12 · 85354 Freising · Testdaten, keine echte Firma."], ["nur ASCII", "Hallo\n\n-- \nFirma"]]) {
+    it.skipIf(!hasOpenssl)(`Text mit Zeilenumbrüchen bleibt prüfbar (${name})`, async () => {
+      const dir = mkdtempSync(path.join(tmpdir(), "smime-"));
+      const ca = path.join(dir, "ca.pem");
+      writeFileSync(ca, pki.caPem);
+      const part = await buildSignedPart({ text }, signer);
+      expect(part.entity).not.toMatch(/[^\r]\n/);
+      const file = path.join(dir, "m.eml");
+      writeFileSync(file, await wrapSigned({ from: "max@beispiel.de", to: "kunde@example.com", subject: "Test" }, part));
+      execFileSync("openssl", ["smime", "-verify", "-in", file, "-CAfile", ca, "-purpose", "any"], { stdio: ["ignore", "pipe", "pipe"] });
+    });
+  }
+
   it.skipIf(!hasOpenssl)("Signatur ist mit openssl prüfbar und bricht bei verändertem Inhalt", async () => {
     const dir = mkdtempSync(path.join(tmpdir(), "smime-"));
     const ca = path.join(dir, "ca.pem");

@@ -86,7 +86,9 @@ export function signDetached(content: string, signer: SmimeSigner, now = new Dat
  */
 export async function buildSignedPart(content: Pick<Mail.Options, "text" | "html" | "attachments">, signer: SmimeSigner) {
   const inner = splitMessage(await compile({ text: content.text, html: content.html, attachments: content.attachments }));
-  const entity = `${inner.headers.filter(isContentHeader).join("\r\n")}\r\n\r\n${inner.body}`;
+  // Kanonische Form vor dem Signieren (RFC 5751, 3.1.1): alle Zeilenenden CRLF. nodemailer lässt in Textteilen einfache
+  // \n stehen; der Versand macht daraus CRLF – ohne diesen Schritt bricht die Signatur bei jeder Mail mit Zeilenumbruch.
+  const entity = `${inner.headers.filter(isContentHeader).join("\r\n")}\r\n\r\n${inner.body}`.replace(/\r?\n/g, "\r\n");
   const signature = signDetached(entity, signer);
   const boundary = `----=_smime_${randomBytes(12).toString("hex")}`;
   const body =
