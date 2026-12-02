@@ -39,6 +39,8 @@ jobs:
         image: axllent/mailpit
         ports:
           - 51025:1025
+          # Web-API für DB-Tests, die Mails im Testpostfach prüfen (z. B. S/MIME)
+          - 58025:8025
 
     env:
       DATABASE_URL: postgresql://crm:crm_ci_only@127.0.0.1:5432/crm?schema=public
