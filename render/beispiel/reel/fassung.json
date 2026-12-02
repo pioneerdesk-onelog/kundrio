@@ -1,0 +1,15 @@
+{
+  "brand": { "primary": "#0B4F6C", "accent": "#F2B134", "font": "Inter" },
+  "zone": { "top": 430, "bottom": 760, "left": 70, "right": 150 },
+  "scenes": [
+    { "image": "../bilder/04-rohbau-quer.jpg", "duration": 4.4, "zoom": "in", "focus": [0.5, 0.6], "cues": [
+      { "start": 0, "end": 2.2, "text": "Vom Rohbau zur fertigen Küche", "hook": true },
+      { "start": 2.2, "end": 4.4, "text": "Drei Monate, ein Team." } ] },
+    { "image": "../bilder/02-flur-hoch.jpg", "duration": 3.2, "zoom": "out", "cues": [ { "start": 0.2, "end": 3.2, "text": "Klare Linien und ehrliche Materialien im ganzen Haus" } ] },
+    { "image": "../bilder/03-wohnen-quer.jpg", "duration": 3.0, "zoom": "in", "cues": [ { "start": 0.2, "end": 3.0, "text": "Licht als Baustoff" } ] },
+    { "image": "../bilder/05-bad-hoch.jpg", "duration": 3.0, "zoom": "out", "cues": [ { "start": 0.2, "end": 3.0, "text": "Bäder mit ruhiger Fuge" } ] },
+    { "image": "../bilder/01-kueche-quer.jpg", "duration": 3.4, "zoom": "in", "cues": [ { "start": 0.2, "end": 3.4, "text": "Deine Küche, geplant bis ins Detail" } ] }
+  ],
+  "endCard": { "title": "Was planst du als Nächstes?", "subtitle": "Beispiel Architekten · Kassel", "duration": 3.8 },
+  "music": { "file": "testton.m4a" }
+}

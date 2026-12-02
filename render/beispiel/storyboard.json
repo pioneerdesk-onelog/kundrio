@@ -1,0 +1,15 @@
+{
+  "format": { "width": 1080, "height": 1920, "fps": 30 },
+  "brand": { "primary": "#0B4F6C", "accent": "#C0D3DA", "fontHeading": "Newsreader", "fontBody": "Inter" },
+  "hook": "Vom Rohbau zur fertigen Küche in 15 Sekunden",
+  "hint": "Animiert aus Originalfotos",
+  "transition": { "type": "crossfade", "duration": 0.4 },
+  "scenes": [
+    { "image": "bilder/04-rohbau-quer.jpg", "duration": 2.8, "motion": "zoom-in", "focus": [0.5, 0.6] },
+    { "image": "bilder/02-flur-hoch.jpg", "duration": 2.4, "motion": "pan-up", "text": "Klare Linien, ehrliche Materialien" },
+    { "image": "bilder/03-wohnen-quer.jpg", "duration": 2.6, "motion": "pan-right", "text": "Licht als Baustoff" },
+    { "image": "bilder/05-bad-hoch.jpg", "duration": 2.4, "motion": "zoom-out", "text": "Bäder mit ruhiger Fuge" },
+    { "image": "bilder/01-kueche-quer.jpg", "duration": 3.2, "motion": "pan-left", "text": "Ihre Küche, geplant bis ins Detail" },
+    { "image": "bilder/06-fassade-quer.jpg", "duration": 2.6, "motion": "zoom-in", "text": "Jetzt Beratung anfragen" }
+  ]
+}

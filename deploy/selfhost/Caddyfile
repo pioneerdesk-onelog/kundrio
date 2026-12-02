@@ -1,0 +1,23 @@
+# HTTPS mit automatischem Zertifikat (Let's Encrypt) für KUNDRIO_DOMAIN. Kontakt für die Zertifizierungsstelle: ACME_EMAIL.
+{
+	email {$ACME_EMAIL}
+	servers {
+		# Nur Caddy setzt X-Forwarded-For (überschreibt Client-Angaben) → App: TRUST_PROXY=1
+		trusted_proxies static private_ranges
+	}
+}
+
+{$KUNDRIO_DOMAIN} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+	request_body {
+		max_size 25MB
+	}
+	reverse_proxy app:3000
+}

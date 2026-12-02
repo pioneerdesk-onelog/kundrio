@@ -1,0 +1,28 @@
+Return-Path: <>
+From: Mail Delivery System <Mailer-Daemon@mout.anbieter.example>
+To: support@agentur.example
+Subject: Mail delivery failed: returning message to sender
+Message-ID: <E1daemon-1@mout.anbieter.example>
+Date: Sun, 15 Nov 2026 10:06:00 +0100
+Content-Type: text/plain; charset=utf-8
+
+This message was created automatically by mail delivery software.
+
+A message that you sent could not be delivered to one or more of
+its recipients. This is a permanent error. The following address(es)
+failed:
+
+  max@kunde.example
+    SMTP error from remote server for RCPT TO command, host: mx.kunde.example
+    reason: 552 5.2.2 Mailbox full
+
+------ This is a copy of the message, including all the headers. ------
+
+Return-Path: <support@agentur.example>
+From: Support <support@agentur.example>
+To: max@kunde.example
+Subject: Re: Ihr Angebot
+Message-ID: <orig-out-1@agentur.example>
+Date: Sun, 15 Nov 2026 10:05:40 +0100
+
+Guten Tag, anbei die Rechnung.

@@ -1,0 +1,23 @@
+From: Erika Mustermann <erika@kunde.example>
+To: support@agentur.example
+Subject: Gelesen: Re: Ihr Angebot
+Message-ID: <mdn-1@kunde.example>
+Date: Sun, 15 Nov 2026 11:30:00 +0100
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=disposition-notification;
+ boundary="MDN-1"
+
+--MDN-1
+Content-Type: text/plain; charset=utf-8
+
+Ihre Nachricht an erika@kunde.example wurde am 15.11.2026 um 11:30 angezeigt.
+
+--MDN-1
+Content-Type: message/disposition-notification
+
+Reporting-UA: kunde.example; Thunderbird
+Final-Recipient: rfc822;erika@kunde.example
+Original-Message-ID: <orig-out-1@agentur.example>
+Disposition: manual-action/MDN-sent-manually; displayed
+
+--MDN-1--

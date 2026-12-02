@@ -1,0 +1,119 @@
+{
+ "source": [
+  "docs/de/erste-schritte.md",
+  "docs/de/funktionen.md",
+  "docs/de/faq.md"
+ ],
+ "chunks": [
+  {
+   "id": "erste-schritte#0",
+   "title": "Erste Schritte › Begriffe",
+   "text": "- **Agentur**: die oberste Ebene, also du bzw. dein Unternehmen. Die Agentur-Übersicht (`/`) zeigt Kennzahlen aller Sub-Accounts.\n- **Sub-Account**: ein Kunde oder ein eigenes Projekt. Alle fachlichen Daten (Kontakte, Deals, Mails, Seiten, Rechnungen …) gehören zu genau einem Sub-Account und sind von den anderen getrennt. Adresse: `/sa/<kürzel>`.\n- **Mitglied**: eine Person mit Zugang zu einem Sub-Account und einer Rolle dort."
+  },
+  {
+   "id": "erste-schritte#1",
+   "title": "Erste Schritte › 2. Agentur und Sub-Accounts",
+   "text": "- eine Vertriebs-Pipeline (Neu, Kontaktiert, Qualifiziert, Angebot, Gewonnen, Verloren)\n- eine Ticket-Pipeline „Support“\n- Lifecycle-Phasen nach HubSpot-Vorbild\n- eine Wissensseite „start“"
+  },
+  {
+   "id": "erste-schritte#2",
+   "title": "Erste Schritte › 3. Sub-Account einrichten",
+   "text": "Unter *Einstellungen* des Sub-Accounts:\n\n1. **Name, Domain, Beschreibung** und **Absender** (Name und Adresse für E-Mails).\n2. **Rechtliches**: Firmenname, Anschrift, USt-IdNr., Telefon, E-Mail, Impressum. Diese Angaben erscheinen auf Rechnungen und Landingpages.\n3. **Bankverbindung** (IBAN/BIC) für Rechnungen und GiroCode, bei Lastschriften zusätzlich die **Gläubiger-ID**.\n4. **Marke**: Farben, Schriften, Logo (SVG). Optional ein Brandbook hochladen oder die CI von der Website übernehmen; die Markenstimme fließt in KI-Texte ein.\n5. **Region** (DE oder EU). Das Souveränitäts-Cockpit warnt, wenn eine aktive Verbindung diese Region verlässt.\n6. **Erlaubte Domains** für das Analytics-Snippet und die Agent-API.\n7. **Freigaben**: Vier-Augen-Prinzip ein- oder ausschalten (Standard aus).\n\nDanach im Pflichten-Cockpit (*Pflichten*) nachsehen, was noch fehlt."
+  },
+  {
+   "id": "erste-schritte#3",
+   "title": "Erste Schritte › 4. Team und Rollen",
+   "text": "**Agentur-Ebene** (`/benutzer`): Inhaber, Admin (Zugang zu allen Sub-Accounts) und Mitarbeiter (nur zugewiesene Sub-Accounts). Unter *Person einladen* verschickst du eine Einladung; die Person setzt ihr Passwort über den Link selbst.\n\n**Sub-Account-Ebene** (*Team*): Hier lädst du Personen in einen Sub-Account ein und vergibst eine Rolle. Mitgelieferte Rollenvorlagen:\n\n| Rolle | Gedacht für |\n|---|---|\n| Admin | alles im Sub-Account, inklusive Einstellungen und Benutzer |\n| Teamleitung | Vertrieb und Service des eigenen Teams, Freigaben |\n| Vertrieb | eigene Kontakte, Unternehmen, Deals, Aufgaben |\n| Service | Tickets, Posteingang, Kontakte |\n| Marketing | E-Mail, Kampagnen, Formulare, Landingpages, Analytics |\n| Buchhaltung | Angebote, Rechnungen, Abos, Zahlungen |\n| Nur lesen | ansehen ohne Ändern |\n\nRollen sind Vorlagen und lassen sich unter *Team → Rollen* anpassen. Für jedes Objekt (Kontakte, Unternehmen, Deals, Tickets, Aufgaben, Rechnungen, E-Mail, Listen, Formulare, Seiten, Wissen, Prozesse, Analytics, Pflichten) gibt es **lesen, bearbeiten, löschen** mit der Reichweite **keine, eigene, Team, alle**. Sonderrechte wie Export, Import, Freigaben erteilen, Prozesse veröffentlichen, Kampagnen versenden, API-Schlüssel, Einstellungen, Benutzer und Audit werden getrennt vergeben.\n\nRegeln: Niemand kann Rechte vergeben, die er selbst nicht hat, und der letzte Inhaber ist geschützt"
+  },
+  {
+   "id": "erste-schritte#4",
+   "title": "Erste Schritte › 4. Team und Rollen",
+   "text": "."
+  },
+  {
+   "id": "erste-schritte#5",
+   "title": "Erste Schritte › 5. Erste Daten",
+   "text": "- Kontakte per CSV importieren (*Kontakte*, Abschnitt *CSV-Import*) oder aus HubSpot bzw. Brevo übernehmen (*Listen & Felder → Wechsel*).\n- Ein Formular anlegen und auf der Website einbetten (siehe [Funktionen](funktionen.md#formulare)).\n- Unter *Prozesse* eine Best-Practice-Vorlage übernehmen, z. B. „Lead-Eingang“.\n\nWeiter mit den [Funktionen](funktionen.md)."
+  },
+  {
+   "id": "funktionen#0",
+   "title": "Funktionen",
+   "text": "[English](../en/features.md)\n\nAlle Bereiche liegen im Menü des Sub-Accounts (`/sa/<kürzel>/…`). Was du siehst und ändern darfst, hängt von deiner Rolle ab (siehe [Erste Schritte](erste-schritte.md#4-team-und-rollen)).\n\n- [Kontakte und Unternehmen](#kontakte-und-unternehmen)\n- [Pipeline, Aufgaben, Tickets](#pipeline-aufgaben-tickets)\n- [Formulare](#formulare)\n- [E-Mail und Kampagnen](#e-mail-und-kampagnen)\n- [Landingpages](#landingpages)\n- [Prozesse (Automatisierung)](#prozesse-automatisierung)\n- [Angebote, Rechnungen, Zahlungen](#angebote-rechnungen-zahlungen)\n- [Abos und SEPA-Lastschrift](#abos-und-sepa-lastschrift)\n- [Posteingang](#posteingang)\n- [Kalender und Buchung](#kalender-und-buchung)\n- [Analytics](#analytics)\n- [KI, Wissen, MCP und Agent-API](#ki-wissen-mcp-und-agent-api)\n- [Recherche und Presse](#recherche-und-presse)\n- [Pflichten-Cockpit](#pflichten-cockpit)\n- [Souveränitäts-Cockpit](#souveränitäts-cockpit)\n- [Datenexport und DSGVO](#datenexport-und-dsgvo)\n- [Wechsel von HubSpot oder Brevo](#wechsel-von-hubspot-oder-brevo)"
+  },
+  {
+   "id": "funktionen#1",
+   "title": "Funktionen › Kontakte und Unternehmen",
+   "text": "- *Kontakte*: Liste mit Suche, Tags und Filtern. Die Detailseite zeigt die Zeitleiste (Mails, Formulare, Deals, Tickets, Notizen), die Einwilligungen und die Prozesse, die den Kontakt betreffen.\n- **CSV-Import** auf der Kontaktseite. Spalten werden zugeordnet; Importe lösen keine Prozesse aus.\n- *Unternehmen*: Kontakte werden über die E-Mail-Domain automatisch zugeordnet. Doppelte Unternehmen lassen sich zusammenführen.\n- **Lifecycle-Phasen** (Subscriber, Lead, MQL, SQL, Opportunity, Kunde …) und **Zuständige** je Datensatz.\n- **Lead-Echtheit**: Kundrio bewertet neue Leads (Domain, Verhalten) und markiert verdächtige Anfragen.\n- *Listen & Felder*: statische Listen und eigene Felder für Kontakte und Unternehmen. Prozesse und Formulare können nur Felder nutzen, die es wirklich gibt."
+  },
+  {
+   "id": "funktionen#2",
+   "title": "Funktionen › Pipeline, Aufgaben, Tickets",
+   "text": "- *Pipeline*: Deals als Kanban. Karten per Maus oder Finger ziehen (auf dem Handy kurz halten), per Tastatur mit Leertaste, Pfeiltasten und wieder Leertaste, oder die Phase über die Auswahl auf der Karte setzen. Gewonnene Deals können per Prozess den Kontakt zum Kunden machen.\n- *Aufgaben*: mit Fälligkeit und Zuständigen; überfällige Aufgaben erscheinen im Dashboard.\n- *Tickets*: eigene Pipeline „Support“ mit Priorität und SLA. Gespräche aus dem Posteingang lassen sich in Tickets umwandeln."
+  },
+  {
+   "id": "funktionen#3",
+   "title": "Funktionen › Formulare",
+   "text": "1. *Formulare* → neues Formular, Felder wählen (Standardfelder und eigene Felder).\n2. Für Newsletter den **Einwilligungstext** hinterlegen. Wer das Formular absendet, bekommt eine Bestätigungsmail (**Double-Opt-in**). Erst nach dem Klick wird `consentEmailAt` gesetzt; der Wortlaut zum Zeitpunkt der Bestätigung wird als Nachweis gespeichert.\n3. Einbinden: Die Formularseite zeigt den Link (`/f/<id>`) und einen `<iframe>`-Code für die eigene Website.\n\nFormulare haben ein Rate-Limit gegen Spam und einen signierten Zeitstempel. Neue Einträge lösen das Ereignis `form.submitted` aus, z. B. für den Prozess „Lead-Eingang“."
+  },
+  {
+   "id": "funktionen#4",
+   "title": "Funktionen › Landingpages",
+   "text": "1. *Landingpages* → neue Seite, optional als **KI-Entwurf** aus einer kurzen Beschreibung.\n2. Im **Editor** Blöcke anordnen: 14 Blöcke wie Hero, Text, Bild, Vorteile, Preise, FAQ, Formular, Buchung, Animationen. Farben und Schriften kommen aus der Marke des Sub-Accounts.\n3. **Barrierefreiheit prüfen**: Die Prüfung läuft vor dem Veröffentlichen und zeigt Probleme (Kontrast, Alternativtexte, Überschriften).\n4. **Übersetzen** in weitere Sprachen des Sub-Accounts (KI-Entwurf, danach prüfen).\n5. **Veröffentlichen**: erreichbar unter `/p/<kürzel>/<sprache>/<slug>`, mit JSON-LD, `sitemap.xml`, `robots.txt` und `llms.txt`."
+  },
+  {
+   "id": "funktionen#5",
+   "title": "Funktionen › Prozesse (Automatisierung)",
+   "text": "- *Prozesse* zeigt die eigenen Prozesse und **17 Best-Practice-Vorlagen** (Lead-Eingang, MQL, Deal gewonnen → Kunde, Willkommen, Auftragsbestätigung, Kickoff, Buchung, Rücklastschrift, Rechnung bezahlt …).\n- Der **Flow-Editor** verbindet einen **Auslöser** (28 Arten, z. B. Formular abgesendet, Deal-Phase geändert, Tag gesetzt, Termin gebucht, Rechnung bezahlt, Erwähnung gefunden, KI-Erkennung) mit **Schritten** (27 Knotentypen: Bedingungen, Warten, Feld setzen, Aufgabe, E-Mail, Webhook, KI-Schritt …).\n- Jeder Prozess zeigt sich auch **„in Worten“**, und die Prüfung meldet unbekannte Felder vor dem Veröffentlichen.\n- **Testlauf** mit einem Beispiel-Datensatz, danach **veröffentlichen**. Jede Veröffentlichung ist eine neue Version; laufende Durchläufe bleiben bei ihrer Version.\n- Prozesse mit **Außenwirkung** (E-Mail, Webhook) brauchen eine Freigabe durch einen Admin.\n- *Läufe*: Protokoll jedes Durchlaufs mit allen Schritten und Fehlern.\n\nTechnisch schreibt jede fachliche Änderung ein Ereignis in eine Outbox. Der Worker verteilt es an passende Prozesse, und jeder Schritt läuft genau einmal, auch nach einem Absturz."
+  },
+  {
+   "id": "funktionen#6",
+   "title": "Funktionen › Abos und SEPA-Lastschrift",
+   "text": "- *Abos → Produkte*: Produkte mit Preis und Intervall.\n- *Abos → Mandate*: SEPA-Mandate (wiederkehrend oder einmalig, OOFF). Die IBAN wird verschlüsselt gespeichert. Die **Gläubiger-ID** steht in den Einstellungen.\n- *Abos → Lastschrift*: Kundrio erstellt fällige Rechnungen und einen Stapel als `pain.008.001.08`, den du bei deiner Bank hochlädst.\n- **Rücklastschriften** werden über den Kontoabgleich erkannt und lösen `debit.returned` aus; *Mahnwesen* zeigt offene Posten."
+  },
+  {
+   "id": "funktionen#7",
+   "title": "Funktionen › Analytics",
+   "text": "- **Ohne Cookies und ohne gespeicherte IP-Adresse.** Besucher werden über einen Tages-Hash mit täglich neuem Salz gezählt.\n- Landingpages werden automatisch erfasst. Für externe Websites das Snippet aus *Analytics* einbinden:\n\n  Die Website muss unter *Einstellungen → Erlaubte Domains* stehen.\n- **KI-Crawler** (GPTBot, ClaudeBot, PerplexityBot …) werden serverseitig erkannt, auch ohne JavaScript. Besucher aus KI-Antworten erscheinen als eigene Quelle.\n- **Conversions** und Umsatz-Zuordnung, **Log-Import** (*Analytics → Import*) für Server-Logs externer Websites.\n- Die Agentur-Analytics (`/analytics`) fasst alle Sub-Accounts zusammen."
+  },
+  {
+   "id": "funktionen#8",
+   "title": "Funktionen › KI, Wissen, MCP und Agent-API",
+   "text": "- **KI-Aufrufe** laufen lokal (Ollama) oder über einen OpenAI-kompatiblen EU-Dienst. Jeder Aufruf wird mit Zweck und Modell protokolliert (*Souveränität → KI-Protokoll*). KI-Ergebnisse sind immer Vorschläge.\n- *Wissen*: Texte, Dateien und Websites als Wissensquellen, öffentlich oder intern. Kundrio zerlegt sie in Abschnitte und speichert Vektoren in pgvector (RAG).\n- *Wiki*: Seiten je Sub-Account. Die KI schlägt Änderungen vor; ein Mensch übernimmt sie.\n- **Admin-MCP** (`POST /api/mcp`): 42 Werkzeuge für externe KI-Assistenten (Kontakte suchen, Deals ändern, Prozesse bauen …). Anmeldung per **OAuth 2.1** (für Konnektoren in claude.ai oder ChatGPT) oder per API-Schlüssel mit den Scopes `mcp:read` / `mcp:write` (*API & Schnittstellen → MCP*). Die Rechte sind die Schnittmenge aus Benutzerrechten und Token-Umfang. Alles mit Außenwirkung landet im **Freigabe-Eingang** (`/freigaben`).\n- **Agent-API** je Sub-Account (`/api/agent/<kürzel>/info|ask|request|openapi.json|mcp`): öffentliche Schnittstelle für KI-Agenten von Besuchern. Antworten kommen nur aus öffentlichen Wissensquellen; Anfragen erzeugen einen Kontakt und eine Aufgabe, nie direkt eine Mail. Abschaltbar in den Einstellungen."
+  },
+  {
+   "id": "funktionen#9",
+   "title": "Funktionen › Recherche und Presse",
+   "text": "- **Anreicherung** (Detailseiten, *Anreicherung*): Kundrio liest Website und Impressum, findet verlinkte Social-Profile und erstellt ein KI-Profil. Jeder Wert ist ein **Vorschlag** mit Quelle und Datum; ein Mensch übernimmt ihn.\n- Personen nur beruflich und nur, wenn im Sub-Account eingeschaltet (Informationspflicht nach Art. 14 DSGVO; Widerspruch per Tag `keine-anreicherung`).\n- *Presse & Erwähnungen*: Treffer aus SearXNG, GDELT und RSS mit KI-Kurzfassung, Tonalität und Themen. Die **Überwachung** ist je Sub-Account einschaltbar und löst `mention.found` aus."
+  },
+  {
+   "id": "funktionen#10",
+   "title": "Funktionen › Pflichten-Cockpit",
+   "text": "*Pflichten* listet die Anforderungen aus BFSG (Barrierefreiheit), AI Act, CRA, NIS2, E-Rechnung, Mail-Authentifizierung (SPF/DKIM/DMARC), DSGVO und Souveränität. Viele Punkte prüft Kundrio automatisch (z. B. DNS-Einträge der Absenderdomain, Impressum, Einwilligungstexte). Der Rest wird mit Nachweis abgehakt."
+  },
+  {
+   "id": "funktionen#11",
+   "title": "Funktionen › Souveränitäts-Cockpit",
+   "text": "`/souveraenitaet` (Agentur-Admins) zeigt jede Verbindung nach außen mit Anbieter, Region, Zweck, „aktiv/inaktiv“ und Ersatzmöglichkeit. Verlässt eine aktive Verbindung die Region eines Sub-Accounts, erscheint eine Warnung. Dienste, die nur bei Nutzung einer Funktion aktiv werden, stehen getrennt unter „Nur bei Nutzung“. Dazu kommen KI-Nutzung je Sub-Account und das KI-Protokoll."
+  },
+  {
+   "id": "funktionen#12",
+   "title": "Funktionen › Datenexport und DSGVO",
+   "text": "- **Datenexport je Sub-Account** (*Einstellungen → Datenexport*): alle Daten als ZIP in offenen Formaten (JSON und CSV), ohne Passwörter und Embeddings. Ein Test stellt sicher, dass jede Tabelle im Export enthalten ist.\n- **Auskunft (Art. 15)**: Auf der Kontaktseite *Auskunft (DSGVO)* lädt alle Daten zu einer Person als JSON.\n- **Löschung (Art. 17)**: Löschen auf der Kontaktseite entfernt die Person mit allen Bezügen. Wo Aufbewahrungspflichten gelten (Rechnungen, Mandate, Abos), wird anonymisiert statt gelöscht. Die E-Mail-Adresse bleibt auf der Sperrliste, damit kein erneuter Versand erfolgt.\n- **Einwilligungen** werden mit Zeitpunkt, Quelle und Wortlaut gespeichert."
+  },
+  {
+   "id": "funktionen#13",
+   "title": "Funktionen › Wechsel von HubSpot oder Brevo",
+   "text": "*Listen & Felder → Wechsel*:\n\n- **HubSpot**: Import per Private-App-Token (Kontakte, Unternehmen, Deals, Eigenschaften) oder per CSV-Export aus HubSpot.\n- **Brevo**: Import per API-Schlüssel (Kontakte, Listen, Attribute, Sperrliste) oder CSV.\n- **Export** in beide Richtungen: Brevo- und HubSpot-kompatible CSV-Dateien und die Sperrliste. So kannst du Kundrio auch wieder verlassen."
+  },
+  {
+   "id": "faq#0",
+   "title": "FAQ",
+   "text": "[English](../en/faq.md)\n\n**Ist Kundrio Open Source?**\nKundrio ist *Fair Source* unter der FSL-1.1-ALv2. Du darfst den Code lesen, ändern und selbst betreiben, nur kein konkurrierendes kommerzielles Angebot damit machen. Jede Version wird zwei Jahre nach Erscheinen Apache-2.0, also klassisches Open Source.\n\n**Darf ich Kundrio in meiner Firma nutzen?**\nJa. Interne Nutzung ist ausdrücklich erlaubt, auch kommerziell.\n\n**Darf ich Kundrio für meine Kunden betreiben?**\nEinrichtung, Umzug und Betreuung für Kunden, die Kundrio selbst unter der Lizenz nutzen, sind erlaubt. Kundrio als eigenen gehosteten CRM-Dienst zu verkaufen, ist ein konkurrierendes Angebot und braucht eine kommerzielle Lizenz. Im Zweifel bitte nachfragen.\n\n**Warum ist die Oberfläche nur auf Deutsch?**\nKundrio ist für den deutschen Markt entstanden (E-Rechnung, SEPA, DSGVO, BFSG). Eine englische Oberfläche ist willkommen; bitte vorher ein Issue anlegen.\n\n**Brauche ich eine GPU?**\nNein. Ohne KI läuft alles außer den KI-Funktionen. Für KI reicht ein OpenAI-kompatibler EU-Dienst oder ein Ollama-Server mit passenden Modellen. Das Embedding-Modell muss 1024 Dimensionen liefern.\n\n**Wie komme ich mit meinen Daten wieder heraus?**\n*Einstellungen → Datenexport* liefert alle Daten des Sub-Accounts als ZIP (JSON + CSV). Dazu kommen Exporte im Brevo- und HubSpot-Format und die verschlüsselten Datenbank-Sicherungen.\n\n**Wo melde ich"
+  },
+  {
+   "id": "faq#1",
+   "title": "FAQ",
+   "text": " eine Sicherheitslücke?**\nVertraulich, wie in [SECURITY.md](../../SECURITY.md) beschrieben, nicht als öffentliches Issue."
+  }
+ ]
+}

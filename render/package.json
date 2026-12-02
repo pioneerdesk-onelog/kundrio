@@ -1,0 +1,29 @@
+{
+  "name": "kundrio-render",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Shorts-Studio Renderer: fotogetreue Hochkant-Shorts aus echten Fotos (Playwright + ffmpeg). Läuft nie auf der App-VM.",
+  "type": "module",
+  "license": "SEE LICENSE IN ../LICENSE",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "testbilder": "node src/testbilder.mjs beispiel/bilder",
+    "probe": "node src/cli.mjs beispiel/storyboard.json beispiel/out/probe.mp4",
+    "modell": "node src/modell.mjs",
+    "probe:parallax": "node src/cli.mjs beispiel/parallax.json beispiel/out/parallax.mp4",
+    "testton": "ffmpeg -hide_banner -loglevel error -y -f lavfi -i sine=frequency=220:sample_rate=48000:duration=20,volume=0.3 -f lavfi -i sine=frequency=330:sample_rate=48000:duration=20,volume=0.2 -filter_complex amix=inputs=2 -ac 2 beispiel/reel/testton.m4a",
+    "probe:reel": "node src/reel/cli.mjs beispiel/reel/fassung.json beispiel/out/reel.mp4",
+    "probe:reel-vorschau": "node src/reel/cli.mjs beispiel/reel/fassung.json beispiel/out/reel-vorschau.mp4 --preview",
+    "worker:reel": "node src/reel/worker.mjs"
+  },
+  "dependencies": {
+    "onnxruntime-node": "1.31.1",
+    "playwright-core": "1.64.1"
+  },
+  "overrides": {
+    "global-agent": "4.1.6",
+    "semver": "7.8.5"
+  }
+}

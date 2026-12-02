@@ -1,0 +1,235 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Dunkelmodus: data-mode am <html> (Portal-Themes). „system“ folgt dem Betriebssystem – Standard für öffentliche Seiten. */
+@custom-variant dark {
+  &:where([data-mode="dark"], [data-mode="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where([data-mode="system"], [data-mode="system"] *) {
+      @slot;
+    }
+  }
+}
+
+/* Pioneerdesk-Marken-Tokens (BRAND.md V1). Schriften lokal, keine Google-Anfragen. */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Newsreader Variable", "Iowan Old Style", Baskerville, Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+
+  --color-accent-50: #e6eef1;
+  --color-accent-100: #c0d3da;
+  --color-accent-300: #5e8896;
+  --color-accent-500: #0b4f6c;
+  --color-accent-600: #08405a;
+  --color-accent-700: #063043;
+  --color-accent-900: #031820;
+
+  --color-ink-50: #f7f8f9;
+  --color-ink-100: #e9ecef;
+  --color-ink-200: #ced4da;
+  --color-ink-400: #5f6b78; /* dunkler als BRAND.md (#7A8591), damit Sekundärtext AA-Kontrast erreicht */
+  --color-ink-600: #3f4853;
+  --color-ink-800: #1f2a37;
+  --color-ink-900: #0e141b;
+
+  --color-sand-50: #fbfaf7;
+  --color-sand-100: #f4f2ec;
+  --color-sand-200: #e8e4d9;
+}
+
+
+:root {
+  --background: var(--color-sand-50);
+  --foreground: var(--color-ink-800);
+  /* Portal-Tokens (Redesign 2026-11): Navigation, Befehlspalette, später Themes je Benutzer/Sub-Account */
+  --kd-side: #ffffff;
+  --kd-surface: #ffffff;
+  --kd-surface-strong: #ffffff;
+  --kd-edge: var(--color-ink-100);
+  --kd-line: var(--color-ink-100);
+  --kd-text: var(--color-ink-800);
+  --kd-heading: var(--color-ink-900);
+  --kd-muted: var(--color-ink-400);
+  --kd-accent: var(--color-accent-500);
+  --kd-on-accent: #ffffff;
+  --kd-hover: var(--color-sand-100);
+  --kd-active-bg: var(--color-accent-50);
+  --kd-active-text: var(--color-accent-700);
+  --kd-chip-bg: var(--color-accent-500);
+  --kd-chip-text: #ffffff;
+}
+
+:root[data-mode="dark"] {
+    --kd-side: #0e141b;
+    --kd-surface: #121a23;
+    --kd-surface-strong: #121a23;
+    --kd-edge: rgba(255, 255, 255, 0.1);
+    --kd-line: rgba(255, 255, 255, 0.1);
+    --kd-text: #e6e9ec;
+    --kd-heading: #f7f8f9;
+    --kd-muted: #9aa5b1;
+    --kd-accent: #5e8896;
+    --kd-on-accent: #ffffff;
+    --kd-hover: rgba(255, 255, 255, 0.08);
+    --kd-active-bg: rgba(94, 136, 150, 0.22);
+    --kd-active-text: #e6eef1;
+    --kd-chip-bg: #08405a;
+    --kd-chip-text: #ffffff;
+    --background: #0b1117;
+    --foreground: #e6e9ec;
+    /* Sekundärtext und Warnrot ohne eigene dark:-Variante bleiben auf dunklem Grund lesbar (WCAG AA ≥ 4,5:1) */
+    --color-ink-400: #9aa5b1;
+    --color-red-600: #f87171;
+  }
+
+@media (prefers-color-scheme: dark) {
+  :root[data-mode="system"] {
+    --kd-side: #0e141b;
+    --kd-surface: #121a23;
+    --kd-surface-strong: #121a23;
+    --kd-edge: rgba(255, 255, 255, 0.1);
+    --kd-line: rgba(255, 255, 255, 0.1);
+    --kd-text: #e6e9ec;
+    --kd-heading: #f7f8f9;
+    --kd-muted: #9aa5b1;
+    --kd-accent: #5e8896;
+    --kd-on-accent: #ffffff;
+    --kd-hover: rgba(255, 255, 255, 0.08);
+    --kd-active-bg: rgba(94, 136, 150, 0.22);
+    --kd-active-text: #e6eef1;
+    --kd-chip-bg: #08405a;
+    --kd-chip-text: #ffffff;
+    --background: #0b1117;
+    --foreground: #e6e9ec;
+    /* Sekundärtext und Warnrot ohne eigene dark:-Variante bleiben auf dunklem Grund lesbar (WCAG AA ≥ 4,5:1) */
+    --color-ink-400: #9aa5b1;
+    --color-red-600: #f87171;
+  }
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--background);
+  background-image: var(--kd-bg-image, none);
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.015em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-500);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Portal-Themes (Etappe 3) ----------
+   Gesetzt vom Skript in (admin)/layout (lib/theme.ts): <html data-theme="…" data-mode="light|dark">.
+   Die Themes färben die Tailwind-Paletten um (accent, sand) und legen Glas über weiße Flächen. */
+
+html[data-theme="aurora"] {
+  --background: #faf8ff;
+  --kd-bg-image: radial-gradient(900px 640px at -5% -5%, #ffd1e6 0%, rgb(255 209 230 / 0) 60%), radial-gradient(1000px 720px at 105% 5%, #d6d1ff 0%, rgb(214 209 255 / 0) 56%), radial-gradient(900px 640px at 55% 115%, #c6f1ea 0%, rgb(198 241 234 / 0) 60%);
+  --color-accent-50: #efebff; --color-accent-100: #d9d1ff; --color-accent-300: #9d8bff; --color-accent-500: #5b3df5; --color-accent-600: #4a2ce0; --color-accent-700: #3d24c2; --color-accent-900: #1d1160;
+  --color-sand-50: #faf8ff; --color-sand-100: #f1edff; --color-sand-200: #e4ddfb;
+  --kd-btn: linear-gradient(180deg, #8c74ff, #5b3df5); --kd-glow: rgb(91 61 245 / 0.55);
+  --kd-side: rgb(255 255 255 / 0.55); --kd-surface: rgb(255 255 255 / 0.72); --kd-surface-strong: #ffffff; --kd-edge: rgb(255 255 255 / 0.95); --kd-line: rgb(60 40 140 / 0.1);
+  --kd-text: #231f3a; --kd-heading: #1a1533; --kd-muted: #5e5878; --kd-accent: #5b3df5; --kd-hover: rgb(255 255 255 / 0.6);
+  --kd-active-bg: rgb(255 255 255 / 0.9); --kd-active-text: #3d24c2; --kd-chip-bg: #5b3df5; --kd-chip-text: #ffffff; --kd-shadow: rgb(91 61 245 / 0.28);
+}
+html[data-theme="morgenlicht"] {
+  --background: #fbf8f3;
+  --kd-bg-image: radial-gradient(1100px 620px at 8% -12%, #ffe4cc 0%, rgb(255 228 204 / 0) 62%), radial-gradient(900px 700px at 100% 0%, #d3ecf7 0%, rgb(211 236 247 / 0) 58%), radial-gradient(700px 500px at 70% 110%, #fff1dd 0%, rgb(255 241 221 / 0) 60%);
+  --color-accent-50: #e5f2f7; --color-accent-100: #c4e1ec; --color-accent-300: #5aa7c2; --color-accent-500: #0b6e8f; --color-accent-600: #095d79; --color-accent-700: #08506a; --color-accent-900: #032634;
+  --color-sand-50: #fbf8f3; --color-sand-100: #f5efe5; --color-sand-200: #ebe2d3;
+  --kd-btn: linear-gradient(180deg, #2c9cbf, #0b6e8f); --kd-glow: rgb(11 110 143 / 0.5);
+  --kd-side: rgb(255 255 255 / 0.58); --kd-surface: rgb(255 255 255 / 0.74); --kd-surface-strong: #ffffff; --kd-edge: rgb(255 255 255 / 0.95); --kd-line: rgb(30 42 54 / 0.09);
+  --kd-text: #1e2a36; --kd-heading: #14202b; --kd-muted: #5a6675; --kd-accent: #0b6e8f; --kd-hover: rgb(255 255 255 / 0.6);
+  --kd-active-bg: rgb(255 255 255 / 0.9); --kd-active-text: #08506a; --kd-chip-bg: #0b6e8f; --kd-chip-text: #ffffff; --kd-shadow: rgb(40 70 100 / 0.25);
+}
+html[data-theme="salbei"] {
+  --background: #f5f6f0;
+  --kd-bg-image: radial-gradient(1000px 700px at -5% -5%, #dcebdf 0%, rgb(220 235 223 / 0) 60%), radial-gradient(900px 640px at 105% 105%, #f2e7d2 0%, rgb(242 231 210 / 0) 60%);
+  --color-accent-50: #e8f1ec; --color-accent-100: #c9dfd2; --color-accent-300: #74a88c; --color-accent-500: #2f6b4f; --color-accent-600: #275b43; --color-accent-700: #24563f; --color-accent-900: #0f2a1e;
+  --color-sand-50: #f5f6f0; --color-sand-100: #ecefe5; --color-sand-200: #dfe4d6;
+  --kd-btn: linear-gradient(180deg, #4c9370, #2f6b4f); --kd-glow: rgb(47 107 79 / 0.5);
+  --kd-side: rgb(255 255 255 / 0.55); --kd-surface: rgb(255 255 255 / 0.74); --kd-surface-strong: #ffffff; --kd-edge: rgb(255 255 255 / 0.95); --kd-line: rgb(31 43 36 / 0.09);
+  --kd-text: #1f2b24; --kd-heading: #17231c; --kd-muted: #56635a; --kd-accent: #2f6b4f; --kd-hover: rgb(255 255 255 / 0.6);
+  --kd-active-bg: rgb(255 255 255 / 0.9); --kd-active-text: #24563f; --kd-chip-bg: #2f6b4f; --kd-chip-text: #ffffff; --kd-shadow: rgb(40 80 60 / 0.25);
+}
+html[data-theme="polar"] {
+  --background: #f8fafd;
+  --kd-bg-image: radial-gradient(1200px 520px at 50% -20%, #dce9f9 0%, rgb(220 233 249 / 0) 70%), linear-gradient(180deg, #f2f6fc 0%, #fafbfd 45%, #ffffff 100%);
+  --color-accent-50: #e6effb; --color-accent-100: #c5d9f4; --color-accent-300: #6c9fe0; --color-accent-500: #1460c8; --color-accent-600: #1053ad; --color-accent-700: #0f4fa6; --color-accent-900: #072752;
+  --color-sand-50: #f8fafd; --color-sand-100: #eef3fa; --color-sand-200: #dfe7f2;
+  --kd-btn: linear-gradient(180deg, #4a8fea, #1460c8); --kd-glow: rgb(20 96 200 / 0.45);
+  --kd-side: rgb(255 255 255 / 0.65); --kd-surface: rgb(255 255 255 / 0.9); --kd-surface-strong: #ffffff; --kd-edge: rgb(20 60 120 / 0.1); --kd-line: rgb(20 40 80 / 0.09);
+  --kd-text: #1b2430; --kd-heading: #111a26; --kd-muted: #56606c; --kd-accent: #1460c8; --kd-hover: #eef3fa;
+  --kd-active-bg: #e6effb; --kd-active-text: #0f4fa6; --kd-chip-bg: #1460c8; --kd-chip-text: #ffffff; --kd-shadow: rgb(20 60 120 / 0.2);
+}
+html[data-theme="ci"] {
+  --color-accent-500: var(--kd-brand); --color-accent-600: color-mix(in oklab, var(--kd-brand) 85%, black); --color-accent-700: var(--kd-brand-text);
+  --color-accent-50: color-mix(in oklab, var(--kd-brand) 9%, white); --color-accent-100: color-mix(in oklab, var(--kd-brand) 22%, white); --color-accent-300: color-mix(in oklab, var(--kd-brand) 60%, white); --color-accent-900: color-mix(in oklab, var(--kd-brand) 40%, black);
+  --background: color-mix(in oklab, var(--kd-brand) 4%, #fbfaf7);
+  --kd-bg-image: radial-gradient(1000px 640px at -5% -10%, color-mix(in oklab, var(--kd-brand) 18%, transparent) 0%, transparent 60%), radial-gradient(900px 600px at 105% 0%, color-mix(in oklab, var(--kd-brand) 10%, transparent) 0%, transparent 55%);
+  --kd-btn: linear-gradient(180deg, color-mix(in oklab, var(--kd-brand) 80%, white), var(--kd-brand)); --kd-glow: color-mix(in oklab, var(--kd-brand) 55%, transparent);
+  --kd-side: rgb(255 255 255 / 0.6); --kd-surface: rgb(255 255 255 / 0.78); --kd-surface-strong: #ffffff; --kd-edge: rgb(255 255 255 / 0.95); --kd-line: rgb(0 0 0 / 0.08);
+  --kd-accent: var(--kd-brand-text); --kd-hover: rgb(255 255 255 / 0.6); --kd-active-bg: color-mix(in oklab, var(--kd-brand) 12%, white); --kd-active-text: var(--kd-brand-text);
+  --kd-chip-bg: var(--kd-brand); --kd-chip-text: var(--kd-on-accent); --kd-shadow: rgb(0 0 0 / 0.15);
+}
+html[data-theme="midnight"] {
+  --background: #0a0f1a;
+  --kd-bg-image: radial-gradient(rgb(127 211 224 / 0.07) 1px, transparent 1px);
+  --color-accent-50: #0f2a33; --color-accent-100: #b8eaf2; --color-accent-300: #7fd3e0; --color-accent-500: #2f9fb2; --color-accent-600: #3bafc2; --color-accent-700: #7fd3e0; --color-accent-900: #e6f7fa;
+  --color-ink-900: #121a2a;
+  --kd-btn: linear-gradient(180deg, #6fd0df, #3bafc2); --kd-glow: rgb(70 194 214 / 0.55); --kd-on-accent: #04131a;
+  --kd-side: rgb(10 15 26 / 0.72); --kd-surface: rgb(255 255 255 / 0.04); --kd-surface-strong: #121a2a; --kd-edge: rgb(255 255 255 / 0.09); --kd-line: rgb(255 255 255 / 0.08);
+  --kd-text: #e7ecf3; --kd-heading: #f4f1ea; --kd-muted: #8d9aae; --kd-accent: #7fd3e0; --kd-hover: rgb(255 255 255 / 0.05);
+  --kd-active-bg: rgb(70 194 214 / 0.12); --kd-active-text: #f2f5f9; --kd-chip-bg: rgb(70 194 214 / 0.18); --kd-chip-text: #7fd3e0; --kd-shadow: rgb(0 0 0 / 0.6);
+}
+html[data-theme="midnight"] body { background-size: 22px 22px; }
+
+/* Glas auf Flächen: weiße Karten/Leisten werden in den hellen Themes milchig durchscheinend, dunkle in midnight */
+html[data-mode="light"]:not([data-theme="system"]) .bg-white {
+  background-color: var(--kd-surface);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+  border-color: var(--kd-edge);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 18px 40px -28px var(--kd-shadow);
+}
+html[data-theme="midnight"] .dark\:bg-ink-900 {
+  background-color: var(--kd-surface);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 18px 40px -24px rgb(0 0 0 / 0.8);
+}
+/* Knöpfe: gewölbt mit Glanzkante und farbigem Schein */
+html[data-theme]:not([data-theme="system"]) .bg-accent-500 {
+  background-image: var(--kd-btn);
+  color: var(--kd-on-accent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), inset 0 -1px 0 rgb(0 0 0 / 0.12), 0 10px 22px -12px var(--kd-glow);
+}
+html[data-theme]:not([data-theme="system"]) .bg-accent-500:hover { filter: brightness(1.06); }
+html[data-theme] .bg-\[var\(--kd-side\)\] {
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+}

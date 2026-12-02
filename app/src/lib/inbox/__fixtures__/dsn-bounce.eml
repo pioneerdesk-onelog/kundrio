@@ -1,0 +1,52 @@
+Return-Path: <>
+From: MAILER-DAEMON@mx.kunde.example (Mail Delivery System)
+To: support@agentur.example
+Subject: Undelivered Mail Returned to Sender
+Message-ID: <dsn-1@mx.kunde.example>
+Date: Sun, 15 Nov 2026 10:05:00 +0100
+Auto-Submitted: auto-replied
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status;
+	boundary="BOUND.1763197500/mx.kunde.example"
+
+This is a MIME-encapsulated message.
+
+--BOUND.1763197500/mx.kunde.example
+Content-Description: Notification
+Content-Type: text/plain; charset=us-ascii
+
+This is the mail system at host mx.kunde.example.
+
+I'm sorry to have to inform you that your message could not
+be delivered to one or more recipients.
+
+<erika@kunde.example>: host mail.kunde.example[192.0.2.10] said: 550 5.1.1
+    <erika@kunde.example>: Recipient address rejected: User unknown
+
+--BOUND.1763197500/mx.kunde.example
+Content-Description: Delivery report
+Content-Type: message/delivery-status
+
+Reporting-MTA: dns; mx.kunde.example
+Arrival-Date: Sun, 15 Nov 2026 10:04:58 +0100
+
+Final-Recipient: rfc822; erika@kunde.example
+Original-Recipient: rfc822;erika@kunde.example
+Action: failed
+Status: 5.1.1
+Remote-MTA: dns; mail.kunde.example
+Diagnostic-Code: smtp; 550 5.1.1 <erika@kunde.example>: Recipient address
+    rejected: User unknown
+
+--BOUND.1763197500/mx.kunde.example
+Content-Description: Undelivered Message Headers
+Content-Type: text/rfc822-headers
+
+Return-Path: <support@agentur.example>
+From: Support <support@agentur.example>
+To: erika@kunde.example
+Subject: Re: Ihr Angebot
+Message-ID: <orig-out-1@agentur.example>
+Date: Sun, 15 Nov 2026 10:04:57 +0100
+
+--BOUND.1763197500/mx.kunde.example--

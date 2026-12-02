@@ -1,0 +1,155 @@
+# Kundrio selbst betreiben: ein Server, ein Befehl. Anleitung: docs/de/selbst-betreiben.md (en: docs/en/self-hosting.md)
+#
+#   cp .env.example .env        # Domain, E-Mail und Geheimnisse eintragen
+#   docker compose up -d        # Caddy (HTTPS), Datenbank, Migration, App, Worker, Testpostfach
+#   docker compose --profile ki-lokal up -d   # zusätzlich lokale KI (Ollama, braucht ≥ 16 GB RAM)
+#
+# Update: KUNDRIO_VERSION in .env erhöhen, dann `docker compose pull && docker compose up -d`.
+# Die Migration läuft automatisch vor App und Worker. Vorher sichern: docs/de/selbst-betreiben.md › Sicherung.
+name: kundrio
+
+x-app-env: &app-env
+  NODE_ENV: production
+  DATABASE_URL: postgresql://kundrio:${DB_PASSWORD:?DB_PASSWORD fehlt in .env}@db:5432/kundrio
+  APP_URL: https://${KUNDRIO_DOMAIN:?KUNDRIO_DOMAIN fehlt in .env}
+  APP_SECRET: ${APP_SECRET:?APP_SECRET fehlt in .env}
+  MAIL_EVENTS_SECRET: ${MAIL_EVENTS_SECRET:?MAIL_EVENTS_SECRET fehlt in .env}
+  TRUST_PROXY: "1"
+  RATE_LIMIT_STORE: db
+  FILE_STORAGE_DIR: /data/files
+  LOG_LEVEL: ${LOG_LEVEL:-info}
+  SIGNUP_ENABLED: ${SIGNUP_ENABLED:-false}
+  # E-Mail: „capture“ fängt alles im Testpostfach ab (Mailpit), „live“ versendet über den eigenen SMTP-Server
+  MAIL_MODE: ${MAIL_MODE:-capture}
+  MAIL_CAPTURE_SMTP: mailpit:1025
+  SYSTEM_MAIL_FROM: ${SYSTEM_MAIL_FROM:-}
+  SMTP_HOST: ${SMTP_HOST:-mailpit}
+  SMTP_PORT: ${SMTP_PORT:-1025}
+  SMTP_SECURE: ${SMTP_SECURE:-false}
+  SMTP_USER: ${SMTP_USER:-}
+  SMTP_PASS: ${SMTP_PASS:-}
+  # KI: lokal (Ollama, Profil ki-lokal) oder ein OpenAI-kompatibler Dienst in der EU (AI_PROVIDER=openai)
+  AI_PROVIDER: ${AI_PROVIDER:-ollama}
+  OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://ollama:11434}
+  AI_BASE_URL: ${AI_BASE_URL:-}
+  AI_API_KEY: ${AI_API_KEY:-}
+  OLLAMA_CHAT_MODEL: ${OLLAMA_CHAT_MODEL:-qwen3:8b}
+  OLLAMA_EMBED_MODEL: ${OLLAMA_EMBED_MODEL:-qwen3-embedding:0.6b}
+  EMBED_DIM: ${EMBED_DIM:-1024}
+
+x-image: &image
+  image: ${KUNDRIO_IMAGE:-ghcr.io/pioneerdesk-onelog/kundrio}:${KUNDRIO_VERSION:-latest}
+
+services:
+  caddy:
+    image: caddy:2.10
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      KUNDRIO_DOMAIN: ${KUNDRIO_DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:?ACME_EMAIL fehlt in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+
+  db:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: kundrio
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: kundrio
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kundrio -d kundrio"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  # Vor jedem Start und Update: Datenbank-Migrationen (vorwärts, ohne Datenverlust)
+  migrate:
+    <<: *image
+    command: ["npx", "prisma", "migrate", "deploy"]
+    environment:
+      DATABASE_URL: postgresql://kundrio:${DB_PASSWORD}@db:5432/kundrio
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app:
+    <<: *image
+    restart: unless-stopped
+    init: true
+    environment: *app-env
+    expose:
+      - "3000"
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/standalone/.next/cache
+    volumes:
+      - files:/data/files
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  worker:
+    <<: *image
+    restart: unless-stopped
+    init: true
+    command: ["node", "--conditions=react-server", "--import", "tsx", "scripts/worker.ts"]
+    environment: *app-env
+    stop_grace_period: 30s
+    read_only: true
+    tmpfs:
+      - /tmp
+    volumes:
+      - files:/data/files
+    security_opt:
+      - no-new-privileges:true
+    # Eigener Healthcheck statt dem des Images (der fragt den Web-Port ab, den der Worker nicht hat). Ohne Healthcheck
+    # bricht `docker compose up --wait` bei älteren Compose-Versionen (z. B. Ubuntu 24.04) mit Exit 1 ab.
+    # Ob der Worker wirklich arbeitet, zeigt /api/health?deep=1 (Herzschlag in der Datenbank).
+    healthcheck:
+      test: ["CMD", "node", "-e", "process.exit(0)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  # Testpostfach: fängt im Modus „capture“ alle Mails ab. Oberfläche nur lokal (SSH-Tunnel): http://127.0.0.1:8025
+  mailpit:
+    image: axllent/mailpit:v1.27
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8025:8025"
+    environment:
+      MP_MAX_MESSAGES: 2000
+
+  # Optional: lokale KI. Modelle einmalig laden: docker compose exec ollama ollama pull qwen3:8b (und das Embedding-Modell)
+  ollama:
+    profiles: ["ki-lokal"]
+    image: ollama/ollama:0.12.6
+    restart: unless-stopped
+    volumes:
+      - ollama:/root/.ollama
+
+volumes:
+  caddy_data:
+  caddy_config:
+  pgdata:
+  files:
+  ollama:

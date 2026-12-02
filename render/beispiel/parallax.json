@@ -1,0 +1,14 @@
+{
+  "format": { "width": 1080, "height": 1920, "fps": 30 },
+  "brand": { "primary": "#0B4F6C", "accent": "#C0D3DA", "fontHeading": "Newsreader", "fontBody": "Inter" },
+  "hook": "Räume mit Tiefe",
+  "hint": "Animiert aus Originalfotos",
+  "transition": { "type": "crossfade", "duration": 0.4 },
+  "scenes": [
+    { "image": "bilder/03-wohnen-quer.jpg", "duration": 3.2, "motion": "parallax-in", "focus": [0.5, 0.45] },
+    { "image": "bilder/01-kueche-quer.jpg", "duration": 3.2, "motion": "parallax-left", "text": "Seitliche Kamerafahrt" },
+    { "image": "bilder/02-flur-hoch.jpg", "duration": 3.0, "motion": "parallax-up", "text": "Nach oben" },
+    { "image": "bilder/06-fassade-quer.jpg", "duration": 3.2, "motion": "parallax-right", "text": "Und zurück" },
+    { "image": "bilder/05-bad-hoch.jpg", "duration": 2.6, "motion": "zoom-in", "text": "Gemischt mit Ken Burns" }
+  ]
+}
